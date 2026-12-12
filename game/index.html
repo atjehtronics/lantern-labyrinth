@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — The Batik Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lamp">🏮</div>
+      <div>
+        <h1>Lantern Labyrinth</h1>
+        <p>The Batik Garden &middot; find 3 moon keys, open the golden gate</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="chip"><span class="chip-label">⏱ TIME</span><span id="hud-time">00:00</span></div>
+      <div class="chip"><span class="chip-label">👣 STEPS</span><span id="hud-steps">0</span></div>
+      <div class="chip gold"><span class="chip-label">🗝 MOON KEYS</span><span id="hud-keys">0 / 3</span></div>
+      <div class="chip"><span class="chip-label">✨ FIREFLIES</span><span id="hud-flies">0 / 6</span></div>
+      <div class="chip"><span class="chip-label">🧭 GOAL</span><span id="hud-compass">➤</span></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage">
+      <canvas id="maze" width="792" height="540"></canvas>
+      <div id="toast"></div>
+
+      <div id="overlay-start" class="overlay">
+        <div class="card">
+          <div class="card-lamp">🏮</div>
+          <h2>Lantern Labyrinth</h2>
+          <p class="tagline">Night has fallen on the Batik Garden. Your lantern lights
+          the hedges you have walked — the map fills in as you go. Hunt the
+          <b>3 moon keys</b> hidden in dead ends, dodge the thorn beds
+          (<b>+5s</b> each), then escape through the <b>golden gate</b>.</p>
+          <div class="howto">
+            <span>⌨️ <b>Arrows / WASD</b> walk</span>
+            <span>🖱️ <b>Click</b> a path to stroll there</span>
+            <span>🔥 <b>Space</b> lantern flare</span>
+            <span>🖍️ <b>C</b> chalk trail</span>
+          </div>
+          <div class="level-row">
+            <button class="level-btn" data-level="0">🌅 1 · Dawn Garden</button>
+            <button class="level-btn" data-level="1">🌇 2 · Dusk Hedge</button>
+            <button class="level-btn" data-level="2">🌙 3 · Midnight Batik</button>
+          </div>
+          <button id="btn-start" class="big-btn">▶ &nbsp;Light the lantern</button>
+        </div>
+      </div>
+
+      <div id="overlay-win" class="overlay hidden">
+        <div class="card">
+          <div class="card-lamp">🎉</div>
+          <h2>Through the Golden Gate!</h2>
+          <div id="win-stars">★★★</div>
+          <div id="win-stats"></div>
+          <div class="level-row">
+            <button id="btn-again" class="level-btn">↻ Play again</button>
+            <button id="btn-next" class="big-btn small">Next garden →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="panel-box">
+        <h3>🗺️ Garden map <span class="panel-note">fills as you explore</span></h3>
+        <canvas id="minimap" width="272" height="152"></canvas>
+        <div id="map-legend">
+          <span><i class="dot you"></i>you</span>
+          <span><i class="dot key"></i>moon key</span>
+          <span><i class="dot gate"></i>golden gate</span>
+          <span><i class="dot seen"></i>explored</span>
+        </div>
+        <div id="explore-bar"><div id="explore-fill"></div><span id="explore-text">0% explored</span></div>
+      </div>
+
+      <div class="panel-box">
+        <h3>🎒 Lantern kit</h3>
+        <div class="kit-row">
+          <button id="btn-flare" class="kit-btn">🔥 Flare <b id="flare-count">×3</b><small>Space</small></button>
+          <button id="btn-chalk" class="kit-btn">🖍️ Chalk <b id="chalk-state">off</b><small>C</small></button>
+          <button id="btn-sound" class="kit-btn">🔔 Sound <b id="sound-state">on</b><small>M</small></button>
+        </div>
+        <div class="kit-row">
+          <button id="btn-restart" class="kit-btn wide">↻ Restart garden <small>R</small></button>
+          <button id="btn-menu" class="kit-btn wide">🏮 Gardens</button>
+        </div>
+        <div id="level-name">🌅 Garden 1 · Dawn Garden</div>
+        <div id="best-line">Best escape: —</div>
+      </div>
+
+      <div class="panel-box grow">
+        <h3>🎮 Walk</h3>
+        <div id="dpad">
+          <span></span><button data-dir="0,-1">▲</button><span></span>
+          <button data-dir="-1,0">◀</button><button data-dir="0,1">▼</button><button data-dir="1,0">▶</button>
+        </div>
+        <p class="keys-help">Arrows / WASD walk &middot; click any lit path and
+        you will stroll there &middot; wrong turns cost time and steps,
+        thorns cost <b>+5 seconds</b>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>🏮 Carry the lantern · 🗝 3 moon keys open the gate · ✨ fireflies are pure glory · 🌵 thorns +5s</span>
+    <span id="foot-goal">The golden gate waits at the far corner →</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
